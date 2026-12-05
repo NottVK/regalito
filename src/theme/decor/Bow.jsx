@@ -1,0 +1,4 @@
+import './decor.css'
+export default function Bow({ color = 'var(--color-pink)', size = 48, className = '', style }) {
+  return <svg className={`decor-bow ${className}`} style={{ width: size, height: size, color, ...style }} viewBox="0 0 100 100" aria-hidden="true" data-decor="Bow"><path d="M45 46C27 26 8 25 8 41c0 8 6 12 13 12-7 4-9 12-4 17 8 8 22-3 31-14M55 46c18-20 37-21 37-5 0 8-6 12-13 12 7 4 9 12 4 17-8 8-22-3-31-14" fill="currentColor" stroke="var(--color-black, #241b20)" strokeWidth="3" strokeLinejoin="round"/><path d="M23 43l17 7M77 43l-17 7" fill="none" stroke="var(--color-black, #241b20)" strokeWidth="2" opacity=".45"/><rect x="42" y="42" width="16" height="18" rx="7" fill="currentColor" stroke="var(--color-black, #241b20)" strokeWidth="3"/><path d="M46 46q4-3 8 0" fill="none" stroke="#fff" strokeWidth="2" opacity=".65"/></svg>
+}

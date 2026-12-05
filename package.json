@@ -1,0 +1,23 @@
+{
+  "name": "vaal-regalo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "qr": "node scripts/qr.mjs"
+  },
+  "dependencies": {
+    "framer-motion": "^15.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "qrcode": "^1.5.4",
+    "vite": "^8.4.1"
+  }
+}

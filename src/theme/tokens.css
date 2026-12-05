@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&family=Courgette&display=swap');
+:root {
+  --pastel-pink: #efcbd0;
+  --pastel-rose: #cf929c;
+  --pastel-cream: #fff4e4;
+  --pastel-plum: #825a70;
+  --pastel-mint: #a9dcd1;
+  --pastel-peach: #efd1bc;
+  --clay-cream: #e4dac0;
+  --wood-pink: #d99fa7;
+  --color-red: #d7263d;
+  --color-pink: #ff8fb8;
+  --color-black: #1a1a1a;
+  --color-cream: #fff4e0;
+  --color-gold: #e9b44c;
+  --color-sea: #1e7fa8;
+  --color-skin-cinnamon: #b9794a;
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --onepiece-sea: #1e7fa8;
+  --onepiece-sea-light: #83ccda;
+  --onepiece-sand: #fff4e0;
+  --onepiece-gold: #e9b44c;
+  --miraculous-red: #d7263d;
+  --miraculous-black: #1a1a1a;
+  --miraculous-cream: #fff4e0;
+  --kitty-pink: #ff8fb8;
+  --kitty-light: #ffd8e6;
+  --kitty-red: #d7263d;
+  --kitty-cream: #fff4e0;
+  --leopard-base: #f5d5a3;
+  --leopard-spot: #b87852;
+  --leopard-dark: #291d20;
+  --leopard-gold: #e9b44c;
+}

@@ -1,0 +1,31 @@
+export { default as LeopardBg } from './LeopardBg.jsx'
+export { default as LadybugDots } from './LadybugDots.jsx'
+export { default as Bow } from './Bow.jsx'
+export { default as Waves } from './Waves.jsx'
+export { default as TreasureMap } from './TreasureMap.jsx'
+export { default as Balloons } from './Balloons.jsx'
+export { default as Confetti } from './Confetti.jsx'
+export { default as Sparkles } from './Sparkles.jsx'
+export { default as PhotoFrame } from './PhotoFrame.jsx'
+export { default as BoothLegs } from './BoothLegs.jsx'
+export { default as BoothCurtain } from './BoothCurtain.jsx'
+export { default as BoothScene } from './BoothScene.jsx'
+export { default as BoothBag } from './BoothBag.jsx'
+
+// Decoraciones realistas (SVG con luz, texturas y volumen). Cada una puede
+// reemplazarse por un PNG real en public/media/decor/<nombre>.png (ver README).
+export { default as MapaReal } from './real/MapaReal.jsx'
+export { default as BrujulaReal } from './real/BrujulaReal.jsx'
+export { default as MariquitaReal } from './real/MariquitaReal.jsx'
+export { default as MonioSatinReal } from './real/MonioSatinReal.jsx'
+export { default as TelaLeopardo } from './real/TelaLeopardo.jsx'
+export { default as SombreroPaja } from './real/SombreroPaja.jsx'
+export { default as OlasReales } from './real/OlasReales.jsx'
+export { default as GlobosReales } from './real/GlobosReales.jsx'
+export { default as ConfetiReal } from './real/ConfetiReal.jsx'
+export { default as SelloCera } from './real/SelloCera.jsx'
+
+// Escenas ilustradas de la portada (ventanas de las puertas).
+export { default as EscenaMundo } from './home/EscenaMundo.jsx'
+export { default as EscenaCabina } from './home/EscenaCabina.jsx'
+export { default as EscenaDetallito } from './home/EscenaDetallito.jsx'

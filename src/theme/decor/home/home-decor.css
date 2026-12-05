@@ -1,0 +1,58 @@
+/* ============================================================
+   Escenas ilustradas de la portada (ventanas de las puertas).
+   Todo se anima con transform/opacity y se apaga con
+   prefers-reduced-motion.
+   ============================================================ */
+
+.hm-scene { position: absolute; inset: 0; overflow: hidden; }
+.hm-scene > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- Mi mundo ---------- */
+.hm-scene-mundo .hm-mundo-map {
+  position: absolute; left: 4%; right: 4%; top: 19%;
+  transform: rotate(-7deg); filter: drop-shadow(0 10px 10px rgba(20, 10, 40, .35));
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.hm-scene-mundo .hm-mundo-waves { position: absolute !important; left: 0; right: 0; bottom: 0; height: 27% !important; }
+.hm-scene-mundo .hm-mundo-compass {
+  position: absolute; width: 44%; right: 5%; bottom: 7%;
+  transform: rotate(10deg); filter: drop-shadow(0 6px 8px rgba(0, 20, 40, .45));
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Cabina ---------- */
+.hm-scene-cabina .hm-strip { transform-box: view-box; transform-origin: 145px 152px; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.hm-scene-cabina .hm-curtain { transform-box: view-box; transform-origin: 48px 96px; transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
+.hm-scene-cabina .hm-lamp-glow { transform-box: fill-box; transform-origin: center; animation: hm-lamp 3.2s ease-in-out infinite; }
+.hm-scene-cabina .hm-bulb-glow { animation: hm-bulb 1.6s ease-in-out infinite; }
+.hm-booth-balloons { transform-box: view-box; transform-origin: 90px 176px; animation: hm-balloons 6s ease-in-out infinite; }
+
+/* ---------- Detallito ---------- */
+.hm-scene-detallito .hm-tv-glow { transform-box: fill-box; transform-origin: center; animation: hm-lamp 3.6s ease-in-out infinite; }
+.hm-scene-detallito .hm-tv-heart { transform-box: fill-box; transform-origin: center; animation: hm-beat 2.4s ease-in-out infinite; }
+.hm-scene-detallito .hm-tv-scan { animation: hm-scan 4s linear infinite; }
+.hm-scene-detallito .hm-tv-bow { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+
+/* Detalles vivos */
+.hm-twinkle { animation: hm-twinkle 3s ease-in-out infinite; }
+.hm-shimmer { animation: hm-shimmer 2.4s ease-in-out infinite; }
+
+@keyframes hm-twinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes hm-shimmer { 0%, 100% { opacity: .25; } 50% { opacity: .95; } }
+@keyframes hm-lamp { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes hm-bulb { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes hm-beat { 0%, 60%, 100% { transform: scale(1); } 70% { transform: scale(1.1); } 80% { transform: scale(.97); } 90% { transform: scale(1.06); } }
+@keyframes hm-scan { from { transform: translateY(0); } to { transform: translateY(6px); } }
+@keyframes hm-balloons { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-3px) rotate(1deg); } }
+
+/* Interacción: al pasar o presionar la puerta (enlace con clase .hm-door). */
+.hm-door:is(:hover, :focus-visible, :active) .hm-scene-mundo .hm-mundo-map { transform: rotate(-3deg) translateY(-4px) scale(1.04); }
+.hm-door:is(:hover, :focus-visible, :active) .hm-scene-mundo .hm-mundo-compass { transform: rotate(-4deg) scale(1.06); }
+.hm-door:is(:hover, :focus-visible, :active) .hm-scene-cabina .hm-strip { transform: translateY(6px) rotate(4deg); }
+.hm-door:is(:hover, :focus-visible, :active) .hm-scene-cabina .hm-curtain { transform: scaleX(.9) skewY(-1deg); }
+.hm-door:is(:hover, :focus-visible, :active) .hm-scene-detallito .hm-tv-heart { animation-duration: 1.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-twinkle, .hm-shimmer, .hm-scene-cabina .hm-lamp-glow, .hm-scene-detallito .hm-tv-glow, .hm-scene-detallito .hm-tv-heart, .hm-scene-detallito .hm-tv-scan, .hm-scene-cabina .hm-bulb-glow, .hm-booth-balloons { animation: none !important; }
+  .hm-scene-mundo .hm-mundo-map, .hm-scene-mundo .hm-mundo-compass, .hm-scene-cabina .hm-strip, .hm-scene-cabina .hm-curtain { transition: none; }
+}

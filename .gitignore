@@ -1,0 +1,9 @@
+node_modules
+dist
+.codex-run
+.playwright-mcp
+.DS_Store
+
+# no subir originales pesados/privados
+/valen.mp4
+fotos y videos/

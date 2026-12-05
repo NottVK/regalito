@@ -1,0 +1,81 @@
+/* ============================================================
+   Decoraciones realistas (SVG con degradados, filtros y luz).
+   Todas las animaciones son suaves y se apagan con
+   prefers-reduced-motion.
+   ============================================================ */
+
+.real-slot { display: block; position: relative; line-height: 0; pointer-events: none; }
+.real-slot > svg, .real-slot-img { display: block; width: 100%; height: auto; overflow: visible; }
+.real-slot-img { object-fit: contain; filter: drop-shadow(0 8px 10px rgba(60, 25, 10, .28)); }
+
+/* Grano de papel reutilizable (ruido fractal en un SVG embebido). */
+.real-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .2 0 0 0 0 .08 .7 0 0 0 -.22'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- flotar / balancear ---------- */
+.real-float { animation: real-float 6s ease-in-out infinite; transform-origin: 50% 20%; }
+.real-sway { animation: real-sway 5.5s ease-in-out infinite; transform-origin: 50% 30%; }
+.real-bob { animation: real-bob 4.8s ease-in-out infinite; }
+@keyframes real-float { 0%, 100% { transform: translateY(0) rotate(-1.5deg); } 50% { transform: translateY(-9px) rotate(1.5deg); } }
+@keyframes real-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes real-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* Brújula: la aguja busca el norte. */
+.real-compass-needle { transform-box: view-box; transform-origin: 110px 130px; animation: real-needle 9s cubic-bezier(.45, 0, .3, 1) infinite; }
+@keyframes real-needle {
+  0% { transform: rotate(-18deg); } 22% { transform: rotate(11deg); } 40% { transform: rotate(-6deg); }
+  56% { transform: rotate(3deg); } 70%, 82% { transform: rotate(0); } 100% { transform: rotate(-18deg); }
+}
+.real-glint { animation: real-glint 5s ease-in-out infinite; }
+@keyframes real-glint { 0%, 100% { opacity: .55; } 50% { opacity: .95; } }
+
+/* Mariquita: antenas y patitas inquietas. */
+.real-ladybug { animation: real-bug 7s ease-in-out infinite; transform-origin: 50% 55%; }
+.real-ladybug-antenna { transform-box: view-box; animation: real-antenna 2.6s ease-in-out infinite; }
+.real-ladybug-antenna.l { transform-origin: 73px 40px; }
+.real-ladybug-antenna.r { transform-origin: 87px 40px; animation-delay: -1.3s; }
+@keyframes real-bug { 0%, 100% { transform: rotate(-4deg) translateY(0); } 30% { transform: rotate(3deg) translateY(-2px); } 60% { transform: rotate(-1deg) translateY(1px); } }
+@keyframes real-antenna { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-7deg); } 60% { transform: rotate(4deg); } }
+
+/* Globos: cada uno flota a su ritmo desde el nudo. */
+.real-balloon { transform-box: view-box; transform-origin: 100px 286px; animation: real-balloon 7s ease-in-out infinite; }
+@keyframes real-balloon { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-4px); } }
+
+/* Olas: capas SVG independientes que se deslizan con transform (periodo = 12.5% del ancho). */
+.real-slot.real-waves { position: relative; overflow: hidden; width: 100%; }
+.real-slot > svg.real-wave-layer {
+  position: absolute; left: 0; bottom: 0; height: 100%; width: auto; min-width: calc(100% + 240px);
+  aspect-ratio: 1600 / 220; will-change: transform; animation: real-wave-x 20s linear infinite;
+}
+.real-slot > svg.real-wave-layer.l2 { animation-duration: 15s; animation-direction: reverse; }
+.real-slot > svg.real-wave-layer.l3 { animation-duration: 11s; }
+@keyframes real-wave-x { from { transform: translateX(0); } to { transform: translateX(-12.5%); } }
+.real-wave-glints { position: absolute; inset: 0; }
+.real-wave-glints i { position: absolute; width: 20px; height: 3px; border-radius: 50%; background: #fffbe8; filter: blur(1.2px); box-shadow: 0 0 6px #fffbe8; }
+.real-waves-img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; object-position: center bottom; filter: none; }
+
+/* Confeti metálico que cae girando en 3D. */
+.real-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.real-confetti-col { position: absolute; top: 0; height: 100%; width: 0; animation: real-fall var(--dur) linear var(--delay) infinite; transform: translateY(-100%); }
+.real-confetti-piece {
+  position: absolute; bottom: 0; left: 0; width: var(--w); height: var(--h); border-radius: var(--r);
+  background: var(--bg); box-shadow: 0 1px 2px rgba(40, 10, 10, .25);
+  animation: real-flip var(--flip) ease-in-out var(--delay) infinite; will-change: transform;
+}
+.real-confetti-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: real-bob 8s ease-in-out infinite; }
+@keyframes real-fall { from { transform: translateY(-100%) translateX(0); } 50% { transform: translateY(-48%) translateX(14px); } to { transform: translateY(8%) translateX(-6px); } }
+@keyframes real-flip {
+  0% { transform: rotate3d(1, .4, .2, 0deg); filter: brightness(1); }
+  25% { filter: brightness(1.45); }
+  50% { transform: rotate3d(1, .4, .2, 180deg); filter: brightness(.7); }
+  75% { filter: brightness(1.3); }
+  100% { transform: rotate3d(1, .4, .2, 360deg); filter: brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .real-float, .real-sway, .real-bob, .real-compass-needle, .real-glint, .real-ladybug, .real-ladybug-antenna,
+  .real-balloon, .real-slot > svg.real-wave-layer, .real-confetti-piece, .real-confetti-img { animation: none !important; }
+  .real-confetti-col { animation: none !important; transform: translateY(var(--rest)); }
+  .real-compass-needle { transform: rotate(-8deg); }
+}
