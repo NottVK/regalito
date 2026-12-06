@@ -15,6 +15,18 @@ export const config = {
   // Solo día y mes. El año no se usa ni se muestra.
   birthday: { day: 6, month: 12 },
 
+  // ---------- Música de fondo ----------
+  // Suelta tu canción en public/media/music/ (mp3/m4a) y pon aquí su nombre. Suena en todo el sitio
+  // MENOS en las rutas de silentRoutes (Detallito, donde está el video con su propio sonido).
+  // Si el archivo no existe, no aparece el botón ni suena nada. volume va de 0 a 1.
+  music: {
+    src: 'media/music/fondo.m4a',
+    volume: 0.15,
+    silentRoutes: ['/detallito'],
+    muteLabel: 'Silenciar música',
+    unmuteLabel: 'Activar música',
+  },
+
   // ---------- Pantallas de carga (antes de cada experiencia) ----------
   intro: {
     skipLabel: 'Saltar',
