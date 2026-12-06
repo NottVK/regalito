@@ -21,7 +21,7 @@ export const config = {
   // Si el archivo no existe, no aparece el botón ni suena nada. volume va de 0 a 1.
   music: {
     src: 'media/music/fondo.m4a',
-    volume: 0.15,
+    volume: 0.09,
     silentRoutes: ['/detallito'],
     muteLabel: 'Silenciar música',
     unmuteLabel: 'Activar música',
